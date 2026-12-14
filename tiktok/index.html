@@ -1,0 +1,15 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Se Me Debe Studio</title>
+<body style="font:18px system-ui;padding:40px;background:#f6f3ee">
+<p id="texto">Volviendo a Se Me Debe Studio…</p>
+<script>
+const q = new URLSearchParams(location.search);
+const puerto = (q.get("state") || "").match(/^(\d{2,5})\./);
+const destino = `http://127.0.0.1:${puerto ? puerto[1] : 8765}/auth/tiktok/${location.search}`;
+history.replaceState(null, "", location.pathname);
+location.replace(destino);
+document.getElementById("texto").innerHTML = `Si no pasa nada, abre <a href="${destino.replace(/"/g, "&quot;")}">este enlace</a> con el estudio abierto.`;
+</script>
